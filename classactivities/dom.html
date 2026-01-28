@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<body>
+<form>
+Username: <input type="text" id="us"><br>
+Email: <input type="email" id="em"><br>
+<button type="submit" onclick="checkdata(event)">Submit</button>
+ </form>
+</body>
+
+<script>
+function checkdata(event) {
+let user = document.getElementById("us").value;
+let email = document.getElementById("em").value;
+try {
+        if (user === "" || email === "") {
+            throw "Fill all the fields";
+        }
+
+        if (!email.includes("@")) {
+            throw "Email is invalid";
+        }
+
+        alert("Success!");
+
+    } 
+catch (err) {
+event.preventDefault(); 
+alert("Error: " + err);
+   }
+}
+</script>
+</html>
